@@ -47,7 +47,7 @@ const JSON_LD = {
     itemListElement: [
       {
         '@type': 'Offer',
-        price: '4400',
+        price: '5500',
         priceCurrency: 'JPY',
         itemOffered: {
           '@type': 'Service',

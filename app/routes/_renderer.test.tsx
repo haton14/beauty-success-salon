@@ -41,7 +41,7 @@ describe('ルートレンダラーのSEO・構造化データ', () => {
       '@type': string
       areaServed: { name: string }
       knowsAbout: string[]
-      hasOfferCatalog: { itemListElement: Array<{ itemOffered: { name: string } }> }
+      hasOfferCatalog: { itemListElement: Array<{ price: string; itemOffered: { name: string } }> }
     }
     expect(jsonLd['@type']).toBe('HairSalon')
     expect(jsonLd.areaServed.name).toBe('鹿嶋市')
@@ -50,5 +50,7 @@ describe('ルートレンダラーのSEO・構造化データ', () => {
     expect(jsonLd.hasOfferCatalog.itemListElement.map((item) => item.itemOffered.name)).toEqual(
       expect.arrayContaining(['ドライカット', 'ダメージを抑えたヘアカラー', 'sins 酸性ストレート'])
     )
+    const dryCutOffer = jsonLd.hasOfferCatalog.itemListElement.find((item) => item.itemOffered.name === 'ドライカット')
+    expect(dryCutOffer?.price).toBe('5500')
   })
 })

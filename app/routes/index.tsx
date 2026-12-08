@@ -106,7 +106,7 @@ export default createRoute((c) => {
               </div>
               <div class="mt-6 pt-6 border-t border-gray-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <p class="text-sm text-gray-600">
-                  カット <span class="text-lg font-bold text-brand-strong">¥4,400</span>
+                  カット <span class="text-lg font-bold text-brand-strong">¥5,500</span>
                   <span class="ml-1">（シャンプー・ブロー込）</span>
                 </p>
                 <Button href="#menu-cut" variant="secondary" size="sm">
@@ -222,9 +222,9 @@ export default createRoute((c) => {
 
           <div class="max-w-5xl mx-auto space-y-12">
             <MenuCard id="menu-cut" title="カット">
-              <PriceItem name="カット" price="¥4,400" note="（シャンプー・ブロー込）" />
+              <PriceItem name="カット" price="¥5,500" note="（シャンプー・ブロー込）" />
               <PriceItem name="幼児カット" price="¥2,500" />
-              <PriceItem name="小中高校生" price="¥3,960" note="（シャンプー・ブロー込）" />
+              <PriceItem name="小中高校生" price="¥4,950" note="（シャンプー・ブロー込）" />
               <PriceItem name="前髪カット" price="¥1,100" />
               <PriceItem name="眉カット" price="¥550" />
             </MenuCard>
