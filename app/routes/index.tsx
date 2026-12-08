@@ -10,6 +10,7 @@ import { PriceItem } from '../components/pages/home/PriceItem'
 import {
   ACCESS_INFO,
   BUSINESS_HOURS,
+  CUT_COLOR_FAQ,
   GOOGLE_MAPS_EMBED_URL,
   LINE_URL,
   SHOP_INFO,
@@ -21,7 +22,7 @@ import { getYearsInBusiness } from '../utils'
 export default createRoute((c) => {
   return c.render(
     <Layout showFullFooter>
-      <h1 class="sr-only">美容室success | 茨城県鹿嶋市の美容室</h1>
+      <h1 class="sr-only">茨城県鹿嶋市の美容室success | ドライカット・ダメージレスカラー・sins酸性ストレート</h1>
 
       {/* コンセプト */}
       <section id="concept" class="py-16 bg-white">
@@ -73,8 +74,85 @@ export default createRoute((c) => {
         </div>
       </section>
 
+      {/* カット・カラーへのこだわり */}
+      <section id="commitment" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+          <SectionHeader
+            title="カット・カラーへのこだわり"
+            subtitle="毎日の扱いやすさと、繰り返し楽しめる美しい髪のために"
+          />
+
+          <div class="max-w-4xl mx-auto space-y-8">
+            {/* ドライカット */}
+            <article class="bg-gray-50 rounded-2xl p-6 md:p-8 shadow-lg">
+              <p class="text-xs font-bold tracking-widest text-brand uppercase mb-2">CUT</p>
+              <h3 class="text-heading-3 text-brand-strong border-b-2 border-brand-subtle pb-3 mb-6">
+                髪質を活かす、こだわりのドライカット
+              </h3>
+              <div class="space-y-4 text-gray-700 leading-relaxed">
+                <p>一人ひとりの髪質やクセ、毛流れを丁寧に見極め、自然でまとまりやすいスタイルをご提案します。</p>
+                <p>
+                  すきバサミで毛量を減らすと、毛先の重さが失われ、髪が広がったり、ヘアスタイルがまとまりにくくなったりすることがあります。
+                </p>
+                <p>
+                  当店では、すきバサミを極力使用せず、ハサミだけで丁寧に毛量調整を行います。毛先に適度な重さを残しながら、髪本来のクセや毛流れを活かし、自然なまとまりと軽やかな動きのあるスタイルに仕上げます。
+                </p>
+                <p>
+                  カット直後の美しさだけでなく、髪が伸びてからのまとまりやすさも考えてカットすることで、
+                  <strong class="text-gray-900 font-bold">2〜3か月経っても扱いやすいヘアスタイル</strong>
+                  を目指します。
+                </p>
+                <p>ご自宅でも簡単にスタイリングできる、再現性と持続性を大切にしたドライカットです。</p>
+              </div>
+              <div class="mt-6 pt-6 border-t border-gray-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <p class="text-sm text-gray-600">
+                  カット <span class="text-lg font-bold text-brand-strong">¥4,400</span>
+                  <span class="ml-1">（シャンプー・ブロー込）</span>
+                </p>
+                <Button href="#menu-cut" variant="secondary" size="sm">
+                  カット料金を見る
+                </Button>
+              </div>
+            </article>
+
+            {/* ヘアカラー */}
+            <article class="bg-gray-50 rounded-2xl p-6 md:p-8 shadow-lg">
+              <p class="text-xs font-bold tracking-widest text-brand uppercase mb-2">COLOR</p>
+              <h3 class="text-heading-3 text-brand-strong border-b-2 border-brand-subtle pb-3 mb-6">
+                髪への負担を抑える、こだわりのヘアカラー
+              </h3>
+              <div class="space-y-4 text-gray-700 leading-relaxed">
+                <p>
+                  髪の状態に合わせて、
+                  <strong class="text-gray-900 font-bold">根元と毛先でカラー剤を使い分けています</strong>。
+                </p>
+                <p>新しく伸びた根元には、髪を明るくし、しっかりと色を入れるためにアルカリカラーを使用します。</p>
+                <p>
+                  すでに染めている中間から毛先は、繰り返しアルカリカラーを使用することでダメージが蓄積し、パサつきやツヤの低下につながります。
+                </p>
+                <p>
+                  そのため、中間から毛先には、髪への負担を抑えながら色味を補うことができる酸性カラーを使用しています。
+                </p>
+                <p>
+                  繰り返しヘアカラーを楽しんでいただけるよう、髪へのダメージをできるだけ抑え、美しい色と自然なツヤ、なめらかな手触りを大切にしています。
+                </p>
+              </div>
+              <div class="mt-6 pt-6 border-t border-gray-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <p class="text-sm text-gray-600">
+                  カラー＋カット <span class="text-lg font-bold text-brand-strong">¥9,900〜</span>
+                  <span class="ml-1">／ カラーのみ ¥7,700〜</span>
+                </p>
+                <Button href="#menu-color" variant="secondary" size="sm">
+                  カラー料金を見る
+                </Button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
       {/* sins 酸性ストレート */}
-      <section id="sins" class="py-16 bg-white">
+      <section id="sins" class="py-16 bg-blue-50/50">
         <div class="container mx-auto px-4">
           <SectionHeader
             title="sins 酸性ストレート"
@@ -94,17 +172,17 @@ export default createRoute((c) => {
 
             <div class="text-center">
               <div class="grid md:grid-cols-2 gap-4 mb-8">
-                <div class="bg-gray-50 rounded-xl p-4 shadow-lg">
+                <div class="bg-white rounded-xl p-4 shadow-lg">
                   <h3 class="font-bold mb-2">このような方に</h3>
                   <p class="text-sm text-gray-600">艶髪で、綺麗な髪質を求める方</p>
                 </div>
-                <div class="bg-gray-50 rounded-xl p-4 shadow-lg">
+                <div class="bg-white rounded-xl p-4 shadow-lg">
                   <h3 class="font-bold mb-2">特徴</h3>
                   <p class="text-sm text-gray-600">一人一人に合わせた調合・柔らかな仕上がり</p>
                 </div>
               </div>
 
-              <div class="bg-gray-50 rounded-xl p-6 mb-8 shadow-lg">
+              <div class="bg-white rounded-xl p-6 mb-8 shadow-lg">
                 <p class="text-lg font-bold text-brand-strong mb-3">料金</p>
                 <div class="space-y-1 md:space-y-0">
                   {SINS_PRICES.map((item) => (
@@ -143,7 +221,7 @@ export default createRoute((c) => {
           </div>
 
           <div class="max-w-5xl mx-auto space-y-12">
-            <MenuCard title="カット">
+            <MenuCard id="menu-cut" title="カット">
               <PriceItem name="カット" price="¥4,400" note="（シャンプー・ブロー込）" />
               <PriceItem name="幼児カット" price="¥2,500" />
               <PriceItem name="小中高校生" price="¥3,960" note="（シャンプー・ブロー込）" />
@@ -151,7 +229,7 @@ export default createRoute((c) => {
               <PriceItem name="眉カット" price="¥550" />
             </MenuCard>
 
-            <MenuCard title="カラー" note="※上記料金はシャンプー・ブロー込み">
+            <MenuCard id="menu-color" title="カラー" note="※上記料金はシャンプー・ブロー込み">
               <PriceItem name="カラー＋カット" price="¥9,900〜" />
               <PriceItem name="カラーのみ（全体）" price="¥7,700〜" />
               <PriceItem name="マニキア＋カット" price="¥9,900〜" />
@@ -218,13 +296,26 @@ export default createRoute((c) => {
       </section>
 
       {/* FAQ */}
-      <section class="py-16 bg-gray-50">
+      <section class="py-16 bg-white">
         <div class="container mx-auto px-4">
-          <SectionHeader title="よくあるご質問" subtitle="sins酸性ストレートについて" />
-          <div class="max-w-4xl mx-auto space-y-6">
-            {SINS_FAQ.map((faq) => (
-              <FAQItem key={faq.question} question={faq.question} answer={faq.answer} />
-            ))}
+          <SectionHeader title="よくあるご質問" />
+          <div class="max-w-4xl mx-auto space-y-12">
+            <div>
+              <h3 class="text-heading-3 text-gray-800 mb-6 text-center">カット・カラーについて</h3>
+              <div class="space-y-6">
+                {CUT_COLOR_FAQ.map((faq) => (
+                  <FAQItem key={faq.question} question={faq.question} answer={faq.answer} />
+                ))}
+              </div>
+            </div>
+            <div>
+              <h3 class="text-heading-3 text-gray-800 mb-6 text-center">sins 酸性ストレートについて</h3>
+              <div class="space-y-6">
+                {SINS_FAQ.map((faq) => (
+                  <FAQItem key={faq.question} question={faq.question} answer={faq.answer} />
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -308,6 +399,6 @@ export default createRoute((c) => {
         </div>
       </section>
     </Layout>,
-    { title: '美容室success | 茨城県鹿嶋市の美容室' }
+    { title: '美容室success | 茨城県鹿嶋市の美容室（ドライカット・カラー・酸性ストレート）' }
   )
 })

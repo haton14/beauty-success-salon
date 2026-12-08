@@ -5,6 +5,7 @@ type CardPadding = 'sm' | 'md' | 'lg'
 
 type Props = {
   children: Child
+  id?: string
   variant?: CardVariant
   padding?: CardPadding
   className?: string
@@ -21,6 +22,10 @@ const paddingStyles: Record<CardPadding, string> = {
   lg: 'p-8',
 }
 
-export const Card: FC<Props> = ({ children, variant = 'default', padding = 'md', className = '' }) => {
-  return <div class={`${variantStyles[variant]} ${paddingStyles[padding]} ${className}`}>{children}</div>
+export const Card: FC<Props> = ({ children, id, variant = 'default', padding = 'md', className = '' }) => {
+  return (
+    <div id={id} class={`${variantStyles[variant]} ${paddingStyles[padding]} ${className}`.trim()}>
+      {children}
+    </div>
+  )
 }

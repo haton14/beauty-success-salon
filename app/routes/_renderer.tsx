@@ -2,16 +2,18 @@ import { jsxRenderer, useRequestContext } from 'hono/jsx-renderer'
 import { Link, Script } from 'honox/server'
 import { IMAGE_BASE_URL, LINE_URL, SHOP_INFO, SITE_URL, SOCIAL_LINKS } from '../constants'
 
-const DEFAULT_TITLE = '美容室success | 茨城県鹿嶋市の美容室'
+const DEFAULT_TITLE = '美容室success | 茨城県鹿嶋市の美容室（ドライカット・カラー・酸性ストレート）'
 const DEFAULT_DESCRIPTION =
-  '茨城県鹿嶋市の美容室success。sins酸性ストレート、ドライヘッドスパ、まつ毛パーマ、ヘアセット・着付けなど。飾らない雰囲気で長く通える、夫婦で営む美容室です。'
+  '茨城県鹿嶋市の美容室success。すきバサミに頼らない再現性の高いドライカットと、根元と毛先で薬剤を使い分けるダメージを抑えたヘアカラー、sins酸性ストレートが好評。飾らない雰囲気で長く通える夫婦で営む美容室です。'
 const OGP_IMAGE_URL = `${SITE_URL}/ogp.jpg`
 
-// ローカル検索向けの構造化データ（LocalBusiness > HairSalon）
+// ローカル検索・AI検索向けの構造化データ（LocalBusiness > HairSalon）
 const JSON_LD = {
   '@context': 'https://schema.org',
   '@type': 'HairSalon',
   name: SHOP_INFO.name,
+  description:
+    '茨城県鹿嶋市の美容室success。すきバサミを極力使わず2〜3か月扱いやすいスタイルを目指すドライカットと、根元にアルカリカラー・毛先に酸性カラーを使い分けるダメージを抑えたヘアカラー、茨城県初導入のsins酸性ストレートを提供。1998年創業、夫婦で営む美容室です。',
   url: SITE_URL,
   image: `${IMAGE_BASE_URL}/exterior.avif`,
   telephone: '+81-299-69-7700',
@@ -21,6 +23,72 @@ const JSON_LD = {
     addressRegion: '茨城県',
     addressLocality: '鹿嶋市',
     streetAddress: '小山1072-88',
+  },
+  areaServed: {
+    '@type': 'City',
+    name: '鹿嶋市',
+    containedInPlace: {
+      '@type': 'AdministrativeArea',
+      name: '茨城県',
+    },
+  },
+  knowsAbout: [
+    'ドライカット',
+    'すきバサミを使わないカット',
+    '再現性の高いカット',
+    'ダメージを抑えたヘアカラー',
+    '酸性カラー',
+    'sins酸性ストレート',
+    'ドライヘッドスパ',
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: '主要メニュー',
+    itemListElement: [
+      {
+        '@type': 'Offer',
+        price: '4400',
+        priceCurrency: 'JPY',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'ドライカット',
+          description:
+            'すきバサミを極力使わずハサミだけで丁寧に毛量調整を行い、髪質やクセを活かして2〜3か月経っても扱いやすいスタイルを目指します（シャンプー・ブロー込）。',
+        },
+      },
+      {
+        '@type': 'Offer',
+        price: '7700',
+        priceCurrency: 'JPY',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'ダメージを抑えたヘアカラー',
+          description:
+            '新しく伸びた根元にはアルカリカラー、すでに染めている中間〜毛先には酸性カラーを使い分け、髪への負担を抑えながら美しい色とツヤを保ちます（シャンプー・ブロー込）。',
+        },
+      },
+      {
+        '@type': 'Offer',
+        price: '19800',
+        priceCurrency: 'JPY',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'sins 酸性ストレート',
+          description:
+            '茨城県初導入。髪に優しい弱酸性の薬剤でダメージを最小限に抑え、柔らかく自然な艶髪ストレートへ導きます（カット・シャンプー・ブロー込）。',
+        },
+      },
+      {
+        '@type': 'Offer',
+        price: '3000',
+        priceCurrency: 'JPY',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'ドライヘッドスパ',
+          description: '女性限定・完全個室のオールハンドによるドライヘッドスパ。',
+        },
+      },
+    ],
   },
   openingHoursSpecification: [
     {

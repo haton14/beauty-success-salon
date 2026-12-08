@@ -5,11 +5,52 @@ import indexRoute from './index'
 const renderHomePage = (): Promise<string> => renderRoute(indexRoute)
 
 describe('トップページの文書構造', () => {
-  it('店名と地域を含むh1がある', async () => {
+  it('店名・地域・主力技術を含むh1がある', async () => {
     const html = await renderHomePage()
 
     expect(html).toContain('<h1')
-    expect(html).toContain('美容室success | 茨城県鹿嶋市の美容室')
+    expect(html).toContain('茨城県鹿嶋市の美容室success | ドライカット・ダメージレスカラー・sins酸性ストレート')
+  })
+})
+
+describe('トップページのカット・カラーへのこだわり', () => {
+  it('sins酸性ストレートより先に配置されている', async () => {
+    const html = await renderHomePage()
+
+    const commitmentIndex = html.indexOf('id="commitment"')
+    const sinsIndex = html.indexOf('id="sins"')
+    expect(commitmentIndex).toBeGreaterThan(-1)
+    expect(sinsIndex).toBeGreaterThan(-1)
+    expect(commitmentIndex).toBeLessThan(sinsIndex)
+  })
+
+  it('ドライカットのこだわりがh3見出しと具体的な根拠つきで表示される', async () => {
+    const html = await renderHomePage()
+
+    expect(html).toContain('<h3')
+    expect(html).toContain('髪質を活かす、こだわりのドライカット')
+    expect(html).toContain('すきバサミを極力使用せず、ハサミだけで丁寧に毛量調整を行います')
+    expect(html).toContain('2〜3か月経っても扱いやすいヘアスタイル')
+    expect(html).toContain('href="#menu-cut"')
+  })
+
+  it('ヘアカラーのこだわりがh3見出しと塗り分けの理由つきで表示される', async () => {
+    const html = await renderHomePage()
+
+    expect(html).toContain('髪への負担を抑える、こだわりのヘアカラー')
+    expect(html).toContain('根元と毛先でカラー剤を使い分けています')
+    expect(html).toContain('アルカリカラー')
+    expect(html).toContain('酸性カラー')
+    expect(html).toContain('href="#menu-color"')
+  })
+
+  it('カット・カラーに関するよくあるご質問が表示される', async () => {
+    const html = await renderHomePage()
+
+    expect(html).toContain('カット・カラーについて')
+    expect(html).toContain('すきバサミを極力使わないカットだと、重たくなりませんか？')
+    expect(html).toContain('カットの持ちはどのくらいですか？')
+    expect(html).toContain('カラーを繰り返すとダメージやパサつきが気になります。大丈夫ですか？')
   })
 })
 
