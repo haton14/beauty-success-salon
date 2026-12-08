@@ -22,6 +22,9 @@ export const Header: FC<HeaderProps> = ({ currentPage }) => {
                 <a href="#concept" class="text-gray-700 hover:text-brand transition text-sm lg:text-base">
                   私たちについて
                 </a>
+                <a href="#commitment" class="text-gray-700 hover:text-brand transition text-sm lg:text-base">
+                  こだわり
+                </a>
                 <a href="#menu" class="text-gray-700 hover:text-brand transition text-sm lg:text-base">
                   メニュー
                 </a>
@@ -89,6 +92,9 @@ export const Header: FC<HeaderProps> = ({ currentPage }) => {
               <>
                 <a href="#concept" class="block text-gray-700 hover:text-brand">
                   私たちについて
+                </a>
+                <a href="#commitment" class="block text-gray-700 hover:text-brand mt-2">
+                  こだわり
                 </a>
                 <a href="#menu" class="block text-gray-700 hover:text-brand mt-2">
                   メニュー

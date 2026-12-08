@@ -36,7 +36,7 @@ export default createRoute((c) => {
                   <div class="bg-blue-50 rounded-lg p-4">
                     <p class="text-gray-700 leading-relaxed">
                       普段のお手入れがしやすいように再現性のあるカットに仕上げます。
-                      すきバサミ(セニングシザー)を使わず、ハサミだけでの毛量調整が得意です。
+                      すきバサミ（セニングシザー）を極力使わず、ハサミだけでの毛量調整が得意です。
                     </p>
                   </div>
                 </div>

@@ -9,6 +9,8 @@ describe('ヘッダーナビゲーション', () => {
 
       expect(html).toContain('href="#concept"')
       expect(html).toContain('私たちについて')
+      expect(html).toContain('href="#commitment"')
+      expect(html).toContain('こだわり')
       expect(html).toContain('href="#menu"')
       expect(html).toContain('メニュー')
     })
@@ -39,6 +41,7 @@ describe('ヘッダーナビゲーション', () => {
       const html = render(Header({ currentPage: 'head-spa' }))
 
       expect(html).not.toContain('href="#concept"')
+      expect(html).not.toContain('href="#commitment"')
       expect(html).not.toContain('href="#menu"')
     })
 
