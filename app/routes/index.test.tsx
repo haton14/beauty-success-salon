@@ -76,11 +76,13 @@ describe('トップページの Menu & Price', () => {
   })
 
   describe('カットの料金が確認できる', () => {
-    it('小中高校生の料金が改定されている', async () => {
+    it('カット・小中高校生の料金が改定されている', async () => {
       const html = await renderHomePage()
 
-      expect(html).toContain('¥3,960')
-      expect(html).not.toContain('¥3,310')
+      expect(html).toContain('¥5,500')
+      expect(html).not.toContain('¥4,400')
+      expect(html).toContain('¥4,950')
+      expect(html).not.toContain('¥3,960')
     })
 
     it('眉カットがカットセクションに含まれる', async () => {
