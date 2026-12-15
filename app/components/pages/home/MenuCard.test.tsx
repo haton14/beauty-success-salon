@@ -13,7 +13,20 @@ describe('メニューカード', () => {
       )
 
       expect(html).toContain('カット')
-      expect(html).toContain('<h4')
+      expect(html).toContain('<h3')
+    })
+
+    it('idが指定されるとアンカーリンク用に設定される', () => {
+      const html = render(
+        MenuCard({
+          id: 'menu-cut',
+          title: 'カット',
+          children: '<div>内容</div>',
+        })
+      )
+
+      expect(html).toContain('id="menu-cut"')
+      expect(html).toContain('scroll-mt-20')
     })
 
     it('見出しが目立つスタイルで表示される', () => {
