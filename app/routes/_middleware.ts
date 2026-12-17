@@ -1,29 +1,90 @@
+import type { Context } from 'hono'
 import { secureHeaders } from 'hono/secure-headers'
 import { createRoute } from 'honox/factory'
 import { IMAGE_BASE_URL } from '../constants'
-import { getActiveNotice } from '../lib/notice'
-import type { Bindings } from '../types'
+import {
+  buildPublicHtmlCacheControl,
+  computeHtmlCacheTtl,
+  isCacheablePublicPath,
+  loadNoticeWithCache,
+  loadPricesWithCache,
+  matchPublicHtmlCache,
+  putPublicHtmlCache,
+  toClientHtmlResponse,
+} from '../lib/cache'
+import { isNoticeActive } from '../lib/notice'
+import { DEFAULT_PRICES } from '../lib/prices'
+import type { Bindings, Notice } from '../types'
 
 // dev(Vite)はHMRでインライン<style>を注入するため style-src を緩める必要がある。
 // 本番ビルドではCSSは外部ファイル('self')のみ、インラインstyle属性も無いので unsafe-inline 不要。
 const isDev = import.meta.env.DEV
 
+/** Cloudflare Workers の executionCtx.waitUntil をテスト環境でも安全に取得する。 */
+const getSafeWaitUntil = (c: Context): ((promise: Promise<unknown>) => void) | undefined => {
+  try {
+    const ctx = c.executionCtx
+    if (ctx && typeof ctx.waitUntil === 'function') {
+      return (promise) => ctx.waitUntil(promise)
+    }
+  } catch {
+    // Vitest / Node 実行時は ExecutionContext が存在しないため無視する
+  }
+  return undefined
+}
+
 // secureHeaders はデフォルトで X-Content-Type-Options / X-Frame-Options 等を付与するが
 // CSP は付かないため明示的に設定する。
 export default createRoute(
-  // お知らせをSSRで描画するため、リクエストごとにKVから取得してContextへ載せる。
-  // 管理画面とAPIは対象外。KV障害時はお知らせ無しとしてサイト本体を表示する。
+  // 公開HTMLのエッジキャッシュ参照 + お知らせ・料金データの並列取得（SSR用）。
+  // キャッシュHIT時はKV読み取り・SSRをスキップして最速で返却する。
   async (c, next) => {
-    if (c.req.method === 'GET' && !c.req.path.startsWith('/admin') && !c.req.path.startsWith('/api')) {
-      const kv = (c.env as Bindings | undefined)?.NOTICE
-      try {
-        c.set('activeNotice', await getActiveNotice(kv, new Date()))
-      } catch (error) {
-        console.error('failed to load notice', error)
-        c.set('activeNotice', null)
+    const isPublicGet = c.req.method === 'GET' && !c.req.path.startsWith('/admin') && !c.req.path.startsWith('/api')
+    if (!isPublicGet) {
+      await next()
+      return
+    }
+
+    const origin = new URL(c.req.url).origin
+    const canCacheHtml = !isDev && isCacheablePublicPath(c.req.path)
+
+    if (canCacheHtml) {
+      const cached = await matchPublicHtmlCache(origin, c.req.path)
+      if (cached) {
+        return toClientHtmlResponse(cached)
       }
     }
+
+    const kv = (c.env as Bindings | undefined)?.NOTICE
+    const waitUntil = getSafeWaitUntil(c)
+    const now = new Date()
+
+    const [storedNotice, prices] = await Promise.all([
+      loadNoticeWithCache(kv, origin, { waitUntil }).catch((error): Notice | null => {
+        console.error('failed to load notice', error)
+        return null
+      }),
+      loadPricesWithCache(kv, origin, { waitUntil }).catch((error) => {
+        console.error('failed to load prices', error)
+        return DEFAULT_PRICES
+      }),
+    ])
+
+    c.set('activeNotice', isNoticeActive(storedNotice, now) ? storedNotice : null)
+    c.set('prices', prices)
+
     await next()
+
+    if (c.res.status === 200 && c.res.headers.get('content-type')?.includes('text/html') && canCacheHtml) {
+      const ttl = computeHtmlCacheTtl(storedNotice, now)
+      c.res.headers.set('Cache-Control', buildPublicHtmlCacheControl(ttl))
+      const putPromise = putPublicHtmlCache(origin, c.req.path, c.res, ttl)
+      if (waitUntil) {
+        waitUntil(putPromise)
+      } else {
+        await putPromise
+      }
+    }
   },
   secureHeaders({
     // no-referrer だと同一オリジンのフォームPOSTでも Origin: null になり、
@@ -49,8 +110,6 @@ export default createRoute(
       formAction: ["'self'"],
     },
   }),
-  // お知らせをSSRで埋め込むため、HTMLはブラウザに都度再検証させる。
-  // Workers Cacheは無効にしている（静的アセットを無料・無制限のまま維持するため）。
   async (c, next) => {
     await next()
     // 管理画面（Access保護）はキャッシュさせない。
@@ -58,7 +117,8 @@ export default createRoute(
       c.res.headers.set('Cache-Control', 'no-store')
       return
     }
-    if (c.res.headers.get('content-type')?.includes('text/html')) {
+    // 公開キャッシュ対象外のHTML（404やdev環境など）はブラウザに都度再検証させる。
+    if (c.res.headers.get('content-type')?.includes('text/html') && !c.res.headers.has('Cache-Control')) {
       c.res.headers.set('Cache-Control', 'no-cache')
     }
   }

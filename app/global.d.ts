@@ -1,4 +1,5 @@
 import {} from 'hono'
+import type { PriceMap } from './lib/prices'
 import type { Notice } from './types'
 
 declare module 'hono' {
@@ -11,5 +12,6 @@ declare module 'hono' {
 
   interface ContextVariableMap {
     activeNotice: Notice | null
+    prices: PriceMap
   }
 }
