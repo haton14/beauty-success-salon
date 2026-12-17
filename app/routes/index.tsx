@@ -224,7 +224,7 @@ export default createRoute((c) => {
             <MenuCard id="menu-cut" title="カット">
               <PriceItem name="カット" price="¥5,500" note="（シャンプー・ブロー込）" />
               <PriceItem name="幼児カット" price="¥2,500" />
-              <PriceItem name="小中高校生" price="¥4,950" note="（シャンプー・ブロー込）" />
+              <PriceItem name="小中高校生" price="¥3,960" note="（シャンプー・ブロー込）" />
               <PriceItem name="前髪カット" price="¥1,100" />
               <PriceItem name="眉カット" price="¥550" />
             </MenuCard>
@@ -251,7 +251,6 @@ export default createRoute((c) => {
 
             <MenuCard title="パーマ" note="※上記料金はカット・シャンプー・ブロー込み">
               <PriceItem name="パーマ" price="¥9,900〜" />
-              <PriceItem name="酸性デジタルパーマ" price="¥17,600" />
               <PriceItem name="エアパーマ" price="¥13,200" />
               <PriceItem name="ツイストパーマ" price="¥11,000" />
               <PriceItem name="スパイラルパーマ" price="¥11,000" />

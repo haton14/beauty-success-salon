@@ -81,8 +81,8 @@ describe('トップページの Menu & Price', () => {
 
       expect(html).toContain('¥5,500')
       expect(html).not.toContain('¥4,400')
-      expect(html).toContain('¥4,950')
-      expect(html).not.toContain('¥3,960')
+      expect(html).toContain('¥3,960')
+      expect(html).not.toContain('¥4,950')
     })
 
     it('眉カットがカットセクションに含まれる', async () => {
@@ -149,14 +149,19 @@ describe('トップページの Menu & Price', () => {
 
       expect(html).toContain('パーマ')
       expect(html).toContain('¥9,900〜')
-      expect(html).toContain('酸性デジタルパーマ')
-      expect(html).toContain('¥17,600')
       expect(html).toContain('エアパーマ')
       expect(html).toContain('¥13,200')
       expect(html).toContain('ツイストパーマ')
       expect(html).toContain('スパイラルパーマ')
       expect(html).toContain('ツイストスパイラルパーマ')
       expect(html).toContain('¥11,000')
+    })
+
+    it('酸性デジタルパーマは表示されない', async () => {
+      const html = await renderHomePage()
+
+      expect(html).not.toContain('酸性デジタルパーマ')
+      expect(html).not.toContain('¥17,600')
     })
 
     it('「パーマを詳しく見る」ボタンは表示されない', async () => {
