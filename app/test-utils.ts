@@ -12,7 +12,7 @@ type RouteHandlers = ReadonlyArray<(c: Context, next: () => Promise<void>) => un
 /**
  * ルートハンドラを実行し、c.render() に渡されたJSXをHTML文字列として返す
  */
-export const renderRoute = async (route: RouteHandlers): Promise<string> => {
+export const renderRoute = async (route: RouteHandlers, variables?: Record<string, unknown>): Promise<string> => {
   const handler = route[0]
   if (!handler) {
     throw new Error('ルートハンドラが見つかりません')
@@ -20,6 +20,7 @@ export const renderRoute = async (route: RouteHandlers): Promise<string> => {
 
   let rendered: unknown
   const mockContext = {
+    get: (key: string) => variables?.[key],
     render: (content: unknown) => {
       rendered = content
       return content

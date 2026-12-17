@@ -1,6 +1,7 @@
 import { jsxRenderer, useRequestContext } from 'hono/jsx-renderer'
 import { Link, Script } from 'honox/server'
 import { IMAGE_BASE_URL, LINE_URL, SHOP_INFO, SITE_URL, SOCIAL_LINKS } from '../constants'
+import { getPricesFromContext, type PriceMap } from '../lib/prices'
 
 const DEFAULT_TITLE = '美容室success | 茨城県鹿嶋市の美容室（ドライカット・カラー・酸性ストレート）'
 const DEFAULT_DESCRIPTION =
@@ -8,7 +9,7 @@ const DEFAULT_DESCRIPTION =
 const OGP_IMAGE_URL = `${SITE_URL}/ogp.jpg`
 
 // ローカル検索・AI検索向けの構造化データ（LocalBusiness > HairSalon）
-const JSON_LD = {
+const buildJsonLd = (prices: PriceMap) => ({
   '@context': 'https://schema.org',
   '@type': 'HairSalon',
   name: SHOP_INFO.name,
@@ -47,7 +48,7 @@ const JSON_LD = {
     itemListElement: [
       {
         '@type': 'Offer',
-        price: '5500',
+        price: String(prices['cut.normal']),
         priceCurrency: 'JPY',
         itemOffered: {
           '@type': 'Service',
@@ -58,7 +59,7 @@ const JSON_LD = {
       },
       {
         '@type': 'Offer',
-        price: '7700',
+        price: String(prices['color.only']),
         priceCurrency: 'JPY',
         itemOffered: {
           '@type': 'Service',
@@ -69,7 +70,7 @@ const JSON_LD = {
       },
       {
         '@type': 'Offer',
-        price: '19800',
+        price: String(prices['sins.short']),
         priceCurrency: 'JPY',
         itemOffered: {
           '@type': 'Service',
@@ -80,7 +81,7 @@ const JSON_LD = {
       },
       {
         '@type': 'Offer',
-        price: '3000',
+        price: String(prices['spa.dry_30']),
         priceCurrency: 'JPY',
         itemOffered: {
           '@type': 'Service',
@@ -100,13 +101,14 @@ const JSON_LD = {
     },
   ],
   sameAs: SOCIAL_LINKS.map((link) => link.url).concat(LINE_URL),
-}
+})
 
 export default jsxRenderer(({ children, title, description, noindex }) => {
   const c = useRequestContext()
   const pageTitle = title || DEFAULT_TITLE
   const pageDescription = description || DEFAULT_DESCRIPTION
   const canonicalUrl = `${SITE_URL}${c.req.path === '/' ? '/' : c.req.path}`
+  const jsonLd = buildJsonLd(getPricesFromContext(c))
 
   return (
     <html lang="ja">
@@ -135,7 +137,7 @@ export default jsxRenderer(({ children, title, description, noindex }) => {
         {/* JSON.stringify は </script> をエスケープしないため < を明示的に無害化する */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, '\\u003c') }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
         />
         <Link href="/app/style.css" rel="stylesheet" />
         <Script src="/app/client.ts" async />

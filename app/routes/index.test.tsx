@@ -303,3 +303,21 @@ describe('トップページの営業時間・アクセス', () => {
     expect(html).toContain('title="美容室successの地図（Googleマップ）"')
   })
 })
+
+describe('トップページの動的料金同期', () => {
+  it('Contextの価格マップがこだわり欄・Menu & Price・七五三合計に反映される', async () => {
+    const { DEFAULT_PRICES } = await import('../lib/prices')
+    const html = await renderRoute(indexRoute, {
+      prices: {
+        ...DEFAULT_PRICES,
+        'cut.normal': 6000,
+        'cut.student': 4400,
+        'kimono.shichigosan_hair': 6000,
+      },
+    })
+
+    expect(html).toContain('¥6,000')
+    expect(html).toContain('¥4,400')
+    expect(html).toContain('¥13,700')
+  })
+})

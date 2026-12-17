@@ -77,4 +77,30 @@ describe('お知らせのSSR', () => {
     expect(errorSpy).toHaveBeenCalled()
     errorSpy.mockRestore()
   })
+
+  it('KVの料金データも並列取得してContextへ載せる', async () => {
+    const kv = {
+      get: async (key: string) => {
+        if (key === 'current') return notice
+        if (key === 'prices:current') return { 'cut.student': 4400 }
+        return null
+      },
+    } as unknown as KVNamespace
+    const app = createHono()
+    app.use('*', ...(middleware as unknown as MiddlewareHandler[]))
+    app.get('/', (c) => c.json({ notice: c.get('activeNotice'), student: c.get('prices')['cut.student'] }))
+
+    const res = await app.request('https://success-salon.haton14.com/', {}, { NOTICE: kv })
+    expect(res.status).toBe(200)
+    expect(await res.json()).toEqual({ notice, student: 4400 })
+  })
+
+  it('/admin/prices 配下も no-store でキャッシュされない', async () => {
+    const app = createHono()
+    app.use('*', ...(middleware as unknown as MiddlewareHandler[]))
+    app.get('/admin/prices', (c) => c.html('<html><body>prices</body></html>'))
+
+    const res = await app.request('https://success-salon.haton14.com/admin/prices')
+    expect(res.headers.get('cache-control')).toBe('no-store')
+  })
 })
