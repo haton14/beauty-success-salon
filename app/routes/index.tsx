@@ -15,11 +15,20 @@ import {
   LINE_URL,
   SHOP_INFO,
   SINS_FAQ,
-  SINS_PRICES,
 } from '../constants'
+import {
+  formatCatalogPrice,
+  formatYen,
+  getPricesFromContext,
+  getShichigosanTotal,
+  getSinsPriceItems,
+} from '../lib/prices'
 import { getYearsInBusiness } from '../utils'
 
 export default createRoute((c) => {
+  const prices = getPricesFromContext(c)
+  const sinsPrices = getSinsPriceItems(prices)
+
   return c.render(
     <Layout showFullFooter>
       <h1 class="sr-only">茨城県鹿嶋市の美容室success | ドライカット・ダメージレスカラー・sins酸性ストレート</h1>
@@ -106,7 +115,8 @@ export default createRoute((c) => {
               </div>
               <div class="mt-6 pt-6 border-t border-gray-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <p class="text-sm text-gray-600">
-                  カット <span class="text-lg font-bold text-brand-strong">¥5,500</span>
+                  カット{' '}
+                  <span class="text-lg font-bold text-brand-strong">{formatCatalogPrice(prices, 'cut.normal')}</span>
                   <span class="ml-1">（シャンプー・ブロー込）</span>
                 </p>
                 <Button href="#menu-cut" variant="secondary" size="sm">
@@ -139,8 +149,11 @@ export default createRoute((c) => {
               </div>
               <div class="mt-6 pt-6 border-t border-gray-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <p class="text-sm text-gray-600">
-                  カラー＋カット <span class="text-lg font-bold text-brand-strong">¥9,900〜</span>
-                  <span class="ml-1">／ カラーのみ ¥7,700〜</span>
+                  カラー＋カット{' '}
+                  <span class="text-lg font-bold text-brand-strong">
+                    {formatCatalogPrice(prices, 'color.with_cut')}
+                  </span>
+                  <span class="ml-1">／ カラーのみ {formatCatalogPrice(prices, 'color.only')}</span>
                 </p>
                 <Button href="#menu-color" variant="secondary" size="sm">
                   カラー料金を見る
@@ -185,13 +198,13 @@ export default createRoute((c) => {
               <div class="bg-white rounded-xl p-6 mb-8 shadow-lg">
                 <p class="text-lg font-bold text-brand-strong mb-3">料金</p>
                 <div class="space-y-1 md:space-y-0">
-                  {SINS_PRICES.map((item) => (
+                  {sinsPrices.map((item) => (
                     <p key={item.label} class="text-gray-700 md:hidden">
                       {item.label} {item.price}
                     </p>
                   ))}
                   <p class="text-gray-700 hidden md:block">
-                    {SINS_PRICES.map((item) => `${item.label} ${item.price}`).join(' / ')}
+                    {sinsPrices.map((item) => `${item.label} ${item.price}`).join(' / ')}
                   </p>
                 </div>
                 <p class="text-sm text-gray-500 mt-2">※カット・シャンプー・ブロー込み</p>
@@ -222,20 +235,28 @@ export default createRoute((c) => {
 
           <div class="max-w-5xl mx-auto space-y-12">
             <MenuCard id="menu-cut" title="カット">
-              <PriceItem name="カット" price="¥5,500" note="（シャンプー・ブロー込）" />
-              <PriceItem name="幼児カット" price="¥2,500" />
-              <PriceItem name="小中高校生" price="¥3,960" note="（シャンプー・ブロー込）" />
-              <PriceItem name="前髪カット" price="¥1,100" />
-              <PriceItem name="眉カット" price="¥550" />
+              <PriceItem
+                name="カット"
+                price={formatCatalogPrice(prices, 'cut.normal')}
+                note="（シャンプー・ブロー込）"
+              />
+              <PriceItem name="幼児カット" price={formatCatalogPrice(prices, 'cut.child')} />
+              <PriceItem
+                name="小中高校生"
+                price={formatCatalogPrice(prices, 'cut.student')}
+                note="（シャンプー・ブロー込）"
+              />
+              <PriceItem name="前髪カット" price={formatCatalogPrice(prices, 'cut.bangs')} />
+              <PriceItem name="眉カット" price={formatCatalogPrice(prices, 'cut.eyebrow')} />
             </MenuCard>
 
             <MenuCard id="menu-color" title="カラー" note="※上記料金はシャンプー・ブロー込み">
-              <PriceItem name="カラー＋カット" price="¥9,900〜" />
-              <PriceItem name="カラーのみ（全体）" price="¥7,700〜" />
-              <PriceItem name="マニキア＋カット" price="¥9,900〜" />
-              <PriceItem name="マニキアのみ" price="¥7,700〜" />
-              <PriceItem name="ヘナ＋カット" price="¥9,900〜" />
-              <PriceItem name="ヘナのみ" price="¥7,700〜" />
+              <PriceItem name="カラー＋カット" price={formatCatalogPrice(prices, 'color.with_cut')} />
+              <PriceItem name="カラーのみ（全体）" price={formatCatalogPrice(prices, 'color.only')} />
+              <PriceItem name="マニキア＋カット" price={formatCatalogPrice(prices, 'color.manicure_with_cut')} />
+              <PriceItem name="マニキアのみ" price={formatCatalogPrice(prices, 'color.manicure_only')} />
+              <PriceItem name="ヘナ＋カット" price={formatCatalogPrice(prices, 'color.henna_with_cut')} />
+              <PriceItem name="ヘナのみ" price={formatCatalogPrice(prices, 'color.henna_only')} />
             </MenuCard>
 
             <MenuCard
@@ -244,17 +265,17 @@ export default createRoute((c) => {
               linkHref="/pages/sins"
               linkText="sins酸性ストレートを詳しく見る"
             >
-              {SINS_PRICES.map((item) => (
+              {sinsPrices.map((item) => (
                 <PriceItem key={item.label} name={`sins 酸性ストレート（${item.label}）`} price={item.price} />
               ))}
             </MenuCard>
 
             <MenuCard title="パーマ" note="※上記料金はカット・シャンプー・ブロー込み">
-              <PriceItem name="パーマ" price="¥9,900〜" />
-              <PriceItem name="エアパーマ" price="¥13,200" />
-              <PriceItem name="ツイストパーマ" price="¥11,000" />
-              <PriceItem name="スパイラルパーマ" price="¥11,000" />
-              <PriceItem name="ツイストスパイラルパーマ" price="¥11,000" />
+              <PriceItem name="パーマ" price={formatCatalogPrice(prices, 'perm.normal')} />
+              <PriceItem name="エアパーマ" price={formatCatalogPrice(prices, 'perm.air')} />
+              <PriceItem name="ツイストパーマ" price={formatCatalogPrice(prices, 'perm.twist')} />
+              <PriceItem name="スパイラルパーマ" price={formatCatalogPrice(prices, 'perm.spiral')} />
+              <PriceItem name="ツイストスパイラルパーマ" price={formatCatalogPrice(prices, 'perm.twist_spiral')} />
             </MenuCard>
 
             <MenuCard
@@ -263,23 +284,29 @@ export default createRoute((c) => {
               linkHref="/pages/head-spa"
               linkText="ヘッドスパを詳しく見る"
             >
-              <PriceItem name="ドライヘッドスパ (30分)" price="¥3,000" />
-              <PriceItem name="ドライヘッドスパ (60分)" price="¥6,000" />
-              <PriceItem name="水のヘッドスパ (15分)" price="¥2,750〜" />
+              <PriceItem name="ドライヘッドスパ (30分)" price={formatCatalogPrice(prices, 'spa.dry_30')} />
+              <PriceItem name="ドライヘッドスパ (60分)" price={formatCatalogPrice(prices, 'spa.dry_60')} />
+              <PriceItem name="水のヘッドスパ (15分)" price={formatCatalogPrice(prices, 'spa.water_15')} />
             </MenuCard>
 
             <MenuCard title="ヘアセット・着付け" linkHref="/pages/kimono" linkText="ヘアセット・着付けを詳しく見る">
-              <PriceItem name="ヘアセット" price="¥5,500" />
-              <PriceItem name="メイク" price="¥2,200" />
-              <PriceItem name="着付け（振袖）" price="¥11,000" />
-              <PriceItem name="着付け（留袖、訪問着、袴）" price="¥8,800" />
-              <PriceItem name="成人式(振袖着付け、ヘアセット、メイク)" price="¥22,000" />
-              <PriceItem name="七五三着付け(ヘアセット、着付け、メイク)" price="¥13,200" />
-              <PriceItem name="浴衣（着付け、ヘアセット）" price="¥7,700" />
+              <PriceItem name="ヘアセット" price={formatCatalogPrice(prices, 'kimono.hair_set')} />
+              <PriceItem name="メイク" price={formatCatalogPrice(prices, 'kimono.makeup')} />
+              <PriceItem name="着付け（振袖）" price={formatCatalogPrice(prices, 'kimono.furisode')} />
+              <PriceItem name="着付け（留袖、訪問着、袴）" price={formatCatalogPrice(prices, 'kimono.tomesode')} />
+              <PriceItem
+                name="成人式(振袖着付け、ヘアセット、メイク)"
+                price={formatCatalogPrice(prices, 'kimono.seijinshiki')}
+              />
+              <PriceItem
+                name="七五三着付け(ヘアセット、着付け、メイク)"
+                price={formatYen(getShichigosanTotal(prices))}
+              />
+              <PriceItem name="浴衣（着付け、ヘアセット）" price={formatCatalogPrice(prices, 'kimono.yukata')} />
             </MenuCard>
 
             <MenuCard title="まつ毛パーマ" linkHref="/pages/eyelash" linkText="まつ毛パーマを詳しく見る">
-              <PriceItem name="まつ毛パーマ" price="¥2,200" />
+              <PriceItem name="まつ毛パーマ" price={formatCatalogPrice(prices, 'eyelash.perm')} />
               <div class="md:col-span-2">
                 <SalonImage
                   file="eyelash-main.avif"

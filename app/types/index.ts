@@ -1,4 +1,5 @@
 import type { Child } from 'hono/jsx'
+import type { PriceMap } from '../lib/prices'
 
 // ナビゲーション関連
 export type NavLink = {
@@ -58,6 +59,7 @@ export type AppEnv = {
   Bindings: Bindings
   Variables: {
     activeNotice: Notice | null
+    prices: PriceMap
   }
 }
 

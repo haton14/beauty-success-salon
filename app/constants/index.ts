@@ -1,3 +1,4 @@
+import { DEFAULT_PRICES, getSinsPriceItems } from '../lib/prices'
 import type { BusinessHour, FAQItemType, NavLink, ShopInfo, SocialLink } from '../types'
 
 // ナビゲーションリンク
@@ -101,12 +102,8 @@ export const SINS_FAQ: FAQItemType[] = [
   },
 ]
 
-// sins酸性ストレート料金
-export const SINS_PRICES = [
-  { label: 'ショート', price: '¥19,800〜' },
-  { label: 'ミディアム', price: '¥22,000〜' },
-  { label: 'ロング', price: '¥24,200〜' },
-] as const
+// sins酸性ストレート料金（デフォルト値。SSRでは各ルートでリクエストごとの動的価格を使用）
+export const SINS_PRICES = getSinsPriceItems(DEFAULT_PRICES)
 
 // 創業年
 export const FOUNDED_YEAR = 1998

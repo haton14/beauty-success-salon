@@ -5,6 +5,7 @@ import { Layout } from '../../components/common/Layout'
 import { PageHeader } from '../../components/common/PageHeader'
 import { PriceRow } from '../../components/common/PriceRow'
 import { SalonImage } from '../../components/common/SalonImage'
+import { formatCatalogPrice, getPricesFromContext } from '../../lib/prices'
 
 const seijinshikiPhotos = [
   { file: 'seijinshiki-1-purple.avif', alt: '成人式 紫系振袖のヘアセットと帯結び', width: 1477, height: 1108 },
@@ -27,6 +28,8 @@ const shichigosanPhotos = [
 ]
 
 export default createRoute((c) => {
+  const prices = getPricesFromContext(c)
+
   return c.render(
     <Layout currentPage="kimono" showFullFooter>
       <PageHeader
@@ -45,7 +48,9 @@ export default createRoute((c) => {
             <p class="text-center text-gray-700 text-lg mb-10">
               振袖着付け、ヘアセット、メイク
               <br />
-              <span class="font-bold text-purple-900">3点セット: 22,000円</span>
+              <span class="font-bold text-purple-900">
+                3点セット: {formatCatalogPrice(prices, 'kimono.seijinshiki', { style: 'en' })}
+              </span>
             </p>
 
             <div class="max-w-2xl mx-auto rounded-2xl overflow-hidden shadow-lg mb-8">
@@ -77,7 +82,9 @@ export default createRoute((c) => {
               ◇訪問着 留袖◇
             </Heading>
             <p class="text-center text-gray-700 text-lg mb-10">
-              <span class="font-bold text-purple-900">8,800円</span>
+              <span class="font-bold text-purple-900">
+                {formatCatalogPrice(prices, 'kimono.tomesode', { style: 'en' })}
+              </span>
             </p>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
@@ -101,9 +108,21 @@ export default createRoute((c) => {
 
             <div class="max-w-2xl mx-auto bg-purple-50 rounded-2xl p-8 mb-10">
               <div class="space-y-3">
-                <PriceRow label="ヘアセット" price="¥5,500" variant="border" />
-                <PriceRow label="着付け" price="¥5,500" variant="border" />
-                <PriceRow label="メイク" price="¥2,200" variant="border" />
+                <PriceRow
+                  label="ヘアセット"
+                  price={formatCatalogPrice(prices, 'kimono.shichigosan_hair')}
+                  variant="border"
+                />
+                <PriceRow
+                  label="着付け"
+                  price={formatCatalogPrice(prices, 'kimono.shichigosan_dressing')}
+                  variant="border"
+                />
+                <PriceRow
+                  label="メイク"
+                  price={formatCatalogPrice(prices, 'kimono.shichigosan_makeup')}
+                  variant="border"
+                />
               </div>
             </div>
 
@@ -128,7 +147,9 @@ export default createRoute((c) => {
             <p class="text-center text-gray-700 text-lg mb-10">
               着付け・ヘアセット
               <br />
-              <span class="font-bold text-purple-900">7,700円</span>
+              <span class="font-bold text-purple-900">
+                {formatCatalogPrice(prices, 'kimono.yukata', { style: 'en' })}
+              </span>
             </p>
 
             <div class="max-w-2xl mx-auto rounded-2xl overflow-hidden shadow-lg">

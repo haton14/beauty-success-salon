@@ -7,9 +7,11 @@ import { Layout } from '../../components/common/Layout'
 import { PageHeader } from '../../components/common/PageHeader'
 import { PriceRow } from '../../components/common/PriceRow'
 import { SalonImage } from '../../components/common/SalonImage'
-import { SINS_PRICES } from '../../constants'
+import { getPricesFromContext, getSinsPriceItems } from '../../lib/prices'
 
 export default createRoute((c) => {
+  const sinsPrices = getSinsPriceItems(getPricesFromContext(c))
+
   return c.render(
     <Layout currentPage="sins" showFullFooter>
       <PageHeader
@@ -244,7 +246,7 @@ export default createRoute((c) => {
 
             <Card padding="lg">
               <div class="space-y-4">
-                {SINS_PRICES.map((item) => (
+                {sinsPrices.map((item) => (
                   <PriceRow key={item.label} label={item.label} price={item.price} variant="border" />
                 ))}
               </div>
