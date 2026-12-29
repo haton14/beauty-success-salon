@@ -148,7 +148,8 @@ describe('スクロール時のフェードインアニメーション', () => {
     ])
 
     expect(section.style.opacity).toBe('1')
-    expect(section.style.transform).toBe('translateY(0)')
+    // jsdom 31 は translateY(0) を translateY(0px) に正規化する
+    expect(section.style.transform).toBe('translateY(0px)')
     expect(unobservedElements).toContain(section)
   })
 
