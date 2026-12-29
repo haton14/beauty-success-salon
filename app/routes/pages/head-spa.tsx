@@ -6,6 +6,7 @@ import { Layout } from '../../components/common/Layout'
 import { PageHeader } from '../../components/common/PageHeader'
 import { PriceRow } from '../../components/common/PriceRow'
 import { SalonImage } from '../../components/common/SalonImage'
+import { formatCatalogPrice, getPricesFromContext } from '../../lib/prices'
 
 const bodyMobilityPhotos = [
   {
@@ -33,6 +34,8 @@ const bodyMobilityPhotos = [
 ]
 
 export default createRoute((c) => {
+  const prices = getPricesFromContext(c)
+
   return c.render(
     <Layout currentPage="head-spa" showFullFooter>
       <PageHeader title="ドライヘッドスパ" bgGradient="from-emerald-50 to-white">
@@ -240,7 +243,11 @@ export default createRoute((c) => {
             </div>
             <div class="bg-white rounded-xl p-8 shadow-md">
               <div class="space-y-4">
-                <PriceRow label="水のヘッドスパ（15分）" price="¥2,750（税込）" variant="border" />
+                <PriceRow
+                  label="水のヘッドスパ（15分）"
+                  price={formatCatalogPrice(prices, 'spa.water_15', { from: false, suffix: '（税込）' })}
+                  variant="border"
+                />
               </div>
               <p class="text-sm text-gray-500 mt-6">※ロング、毛量が多い方はプラス500円〜1000円になります。</p>
             </div>
@@ -257,8 +264,16 @@ export default createRoute((c) => {
             </Heading>
             <Card padding="lg">
               <div class="space-y-4">
-                <PriceRow label="ドライヘッドスパ（30分）" price="¥3,000" variant="border" />
-                <PriceRow label="ドライヘッドスパ（60分）" price="¥6,000" variant="border" />
+                <PriceRow
+                  label="ドライヘッドスパ（30分）"
+                  price={formatCatalogPrice(prices, 'spa.dry_30')}
+                  variant="border"
+                />
+                <PriceRow
+                  label="ドライヘッドスパ（60分）"
+                  price={formatCatalogPrice(prices, 'spa.dry_60')}
+                  variant="border"
+                />
               </div>
               <p class="text-sm text-gray-500 mt-6">※女性限定・完全個室</p>
             </Card>

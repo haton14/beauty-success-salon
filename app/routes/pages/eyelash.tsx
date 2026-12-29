@@ -5,8 +5,11 @@ import { Heading } from '../../components/common/Heading'
 import { Layout } from '../../components/common/Layout'
 import { PageHeader } from '../../components/common/PageHeader'
 import { SalonImage } from '../../components/common/SalonImage'
+import { formatCatalogPrice, getPricesFromContext } from '../../lib/prices'
 
 export default createRoute((c) => {
+  const prices = getPricesFromContext(c)
+
   return c.render(
     <Layout currentPage="eyelash" showFullFooter>
       <PageHeader title="まつ毛パーマ" bgGradient="from-pink-50 to-white" />
@@ -32,7 +35,7 @@ export default createRoute((c) => {
                 <br />
                 長持ちすると好評のまつ毛パーマをぜひお試しくださいませ。
               </p>
-              <p class="text-4xl font-bold text-brand-strong">¥2,200</p>
+              <p class="text-4xl font-bold text-brand-strong">{formatCatalogPrice(prices, 'eyelash.perm')}</p>
             </Card>
           </div>
         </div>
