@@ -1,4 +1,5 @@
 import type { Child } from 'hono/jsx'
+import type { PriceMap } from '../lib/prices'
 
 // ナビゲーション関連
 export type NavLink = {
@@ -49,6 +50,17 @@ export type Notice = {
 // Cloudflare Workers のバインディング（wrangler.toml と対応）
 export type Bindings = {
   NOTICE: KVNamespace
+}
+
+// Hono の Env。_middleware.ts が Context へ載せる値を Variables で型付けする。
+// Hono v5 では declare module 'hono' による ContextVariableMap の拡張が効かないため、
+// グローバルなモジュール拡張ではなく Env のジェネリクスで型を流す。
+export type AppEnv = {
+  Bindings: Bindings
+  Variables: {
+    activeNotice: Notice | null
+    prices: PriceMap
+  }
 }
 
 // コンポーネント共通Props
