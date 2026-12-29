@@ -1,7 +1,7 @@
-import type { MiddlewareHandler } from 'hono'
+import { Hono, type MiddlewareHandler } from 'hono'
 import { createHono } from 'honox/factory'
 import { describe, expect, it, vi } from 'vitest'
-import type { Notice } from '../types'
+import type { AppEnv, Notice } from '../types'
 import middleware from './_middleware'
 
 const createTestApp = () => {
@@ -45,7 +45,7 @@ describe('お知らせのSSR', () => {
   const notice: Notice = { message: '本日は臨時休業します', startAt: '', endAt: '', enabled: true }
 
   const createNoticeApp = () => {
-    const app = createHono()
+    const app = new Hono<AppEnv>()
     app.use('*', ...(middleware as unknown as MiddlewareHandler[]))
     app.get('/', (c) => c.json({ notice: c.get('activeNotice') }))
     return app
