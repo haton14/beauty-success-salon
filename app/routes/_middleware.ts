@@ -1,8 +1,10 @@
+import { createFactory } from 'hono/factory'
 import { secureHeaders } from 'hono/secure-headers'
-import { createRoute } from 'honox/factory'
 import { IMAGE_BASE_URL } from '../constants'
 import { getActiveNotice } from '../lib/notice'
-import type { Bindings } from '../types'
+import type { AppEnv, Bindings } from '../types'
+
+const factory = createFactory<AppEnv>()
 
 // dev(Vite)はHMRでインライン<style>を注入するため style-src を緩める必要がある。
 // 本番ビルドではCSSは外部ファイル('self')のみ、インラインstyle属性も無いので unsafe-inline 不要。
@@ -10,7 +12,7 @@ const isDev = import.meta.env.DEV
 
 // secureHeaders はデフォルトで X-Content-Type-Options / X-Frame-Options 等を付与するが
 // CSP は付かないため明示的に設定する。
-export default createRoute(
+export default factory.createHandlers(
   // お知らせをSSRで描画するため、リクエストごとにKVから取得してContextへ載せる。
   // 管理画面とAPIは対象外。KV障害時はお知らせ無しとしてサイト本体を表示する。
   async (c, next) => {
